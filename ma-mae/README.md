@@ -5,7 +5,7 @@
 ## เปิดเล่น
 - GitHub Pages: https://paier257.github.io/thai-life-simulation/ma-mae/
 - เปิดผ่าน GitHub Pages หรือเว็บเซิร์ฟเวอร์ในเครื่อง เช่น VS Code Live Server
-- หากมีการอัปเดตแล้วเกมยังแสดงเวอร์ชันเดิม ให้กด Ctrl + F5 เพื่อรีโหลดไฟล์
+- หลังอัปเดตเกม หากยังเห็นเวอร์ชันเดิม ให้กด Ctrl + F5 เพื่อรีโหลดไฟล์
 
 ## วิธีเล่น
 - กด **เริ่มลุยตลาด!** และเลือกตัวละคร
@@ -17,28 +17,38 @@
 - เปลี่ยนคลาสและรวบรวมลูกน้องเพื่อช่วยต่อสู้
 
 ## เทคโนโลยี
-- HTML5
-- CSS3
-- JavaScript
-- Canvas 2D (ไม่ใช้ Three.js)
+- HTML5, CSS3, JavaScript
+- Canvas 2D
+- JavaScript แบบแยกไฟล์ (ordered classic scripts) เพื่อรักษาการทำงานร่วมกันของ state และฟังก์ชันเดิม
 
-## โครงสร้างไฟล์ปัจจุบัน
+## โครงสร้างไฟล์
 
 ```
 ma-mae/
-├── index.html   # โครงสร้างหน้าเกมและ UI
-├── style.css    # ธีม สี และ Responsive layout
-├── game.js      # Game loop, world rendering, entities, combat และ progression
-└── README.md    # คู่มือและเอกสารโครงการ
+├── index.html
+├── style.css
+├── js/
+│   ├── core.js          # Canvas, state, character data, world
+│   ├── world-render.js  # วาดตลาดและตัวละคร
+│   ├── entities.js      # ศัตรู, EXP, หีบ, การกำจัดศัตรู
+│   ├── companions.js    # ระบบลูกน้อง
+│   ├── combat.js        # การโจมตีและอัปเกรด
+│   ├── lifecycle.js     # HUD, เริ่มเกม, จบเกม
+│   ├── simulation.js    # Game simulation / tick
+│   ├── renderer.js      # วาดเฟรมเกม
+│   ├── abilities.js     # ผสมอาวุธ, Ultimate, เปลี่ยนคลาส
+│   ├── engine.js        # Animation loop
+│   └── input.js         # คีย์บอร์ด, ทัช, ปุ่ม UI
+└── README.md
 ```
 
-## แนวทาง MA MAE! Version 2.0
-การปรับโครงสร้างจะทำเป็นลำดับ โดยรักษา gameplay เดิม:
-1. แยกหน้าจอ (HTML), รูปลักษณ์ (CSS) และตรรกะเกม (JavaScript)
-2. แยกขอบเขตระบบภายในเกมให้ชัดเจน ก่อนย้ายเป็นโมดูลย่อย
-3. เพิ่มระบบบอสและ AI ของบอส
-4. เพิ่มระบบด่าน/คลื่นศัตรูและความยาก
-5. เพิ่มระบบปลดล็อกตัวละคร อาวุธ และความก้าวหน้าถาวร
+> ไฟล์ JavaScript โหลดด้วย `defer` ตามลำดับใน `index.html` และใช้ global lexical scope ร่วมกันเพื่อรักษาโค้ดเดิมระหว่างการแยกโมดูล ขั้นถัดไปจึงค่อยย้ายไปเป็น ES Modules พร้อม dependency injection โดยไม่เปลี่ยน gameplay พร้อมกัน
+
+## Roadmap Version 2.0
+1. Phase 1: แยก HTML, CSS และ JavaScript
+2. Phase 2: แบ่ง JavaScript ตามขอบเขตระบบเกม
+3. Phase 3: เพิ่มบอสและระบบด่าน
+4. Phase 4: เพิ่มระบบปลดล็อกและบันทึกความก้าวหน้าถาวร
 
 ## ขอบเขตการทดสอบ
-ก่อนรวมการเปลี่ยนแปลงแต่ละครั้ง จะตรวจ JavaScript syntax และความเชื่อมโยงของไฟล์/DOM แบบ static เป็นอย่างน้อย การตรวจดังกล่าวไม่ใช่การทดสอบการเล่นจริงในทุกเบราว์เซอร์หรือทุกอุปกรณ์
+ตรวจ syntax ของ JavaScript ที่นำมาต่อกันตามลำดับ, การอ้างอิงไฟล์, และ DOM IDs แบบ static แล้ว การตรวจนี้ยังไม่ใช่การทดสอบเล่นจริงใน browser หรือบนมือถือ
