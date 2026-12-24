@@ -9,10 +9,10 @@
 <body>
 <div id="game"></div>
 <div class="hud">
- <div class="top"><div class="brand">มาแหม๊!<small>THAI NIGHT MARKET SURVIVORS</small></div><div class="stats"><div class="chip" id="time">⏱ 00:00</div><div class="chip" id="kills">👾 0</div><div class="chip" id="minionCount">🧑‍🤝‍🧑 0</div><div class="chip" id="level">⭐ Lv.1</div></div></div>
+ <div class="top"><div class="brand">มาแหม๊!<small>THAI NIGHT MARKET SURVIVORS</small></div><div class="stats"><div class="chip" id="stage">🏮 ด่าน 1 • โซนของกิน</div><div class="chip" id="time">⏱ 00:00</div><div class="chip" id="kills">👾 0</div><div class="chip" id="minionCount">🧑‍🤝‍🧑 0</div><div class="chip" id="level">⭐ Lv.1</div></div></div>
  <div class="bottom"><div class="bars"><div class="barlabel"><b>❤️ พลังชีวิต</b><span id="hptext">100 / 100</span></div><div class="bar"><span id="hpbar"></span></div><div class="barlabel"><b>✨ ประสบการณ์</b><span id="xptext">0 / 5</span></div><div class="bar"><span id="xpbar"></span></div></div><div class="hint">W A S D / ปุ่มลูกศร เพื่อเดิน<br>โจมตีอัตโนมัติ • เก็บลูกแก้วเพื่อเพิ่มเลเวล</div></div>
 </div>
-<div class="game-controls"><button id="pausebtn" type="button">⏸ หยุดเกม</button><button id="restartbtn" type="button">↻ เริ่มใหม่</button><button id="classbtn" type="button">✨ เปลี่ยนคลาส</button><button id="fusionbtn" type="button">⚒ ผสมอาวุธ</button><button id="ultbtn" type="button">💥 ไม้ตาย Q</button></div>
+<div id="bossHud" class="boss-hud hidden"><div class="boss-label"><b id="bossName">บอส</b><span id="bossHpText">0 / 0</span></div><div class="boss-bar"><span id="bossHpBar"></span></div></div><div class="game-controls"><button id="pausebtn" type="button">⏸ หยุดเกม</button><button id="restartbtn" type="button">↻ เริ่มใหม่</button><button id="classbtn" type="button">✨ เปลี่ยนคลาส</button><button id="fusionbtn" type="button">⚒ ผสมอาวุธ</button><button id="ultbtn" type="button">💥 ไม้ตาย Q</button></div>
 <div class="mobile" id="mobile"><div class="row"><button data-key="ArrowUp">▲</button></div><div class="row"><button data-key="ArrowLeft">◀</button><button data-key="ArrowDown">▼</button><button data-key="ArrowRight">▶</button></div></div>
 <div class="overlay" id="start"><div class="card"><h1>มาแหม๊!</h1><div class="sub">คืนวุ่น ๆ ที่ตลาดนัด</div><p>เมื่อค่ำคืนตลาดนัดไม่สงบอีกต่อไป!<br>หยิบตะหลิวคู่ใจ แล้วเอาตัวรอดจากฝูงผีตลาดให้ได้</p><p>เลือกฮีโร่ก่อนลงสนาม แต่ละคนมีความสามารถต่างกัน</p><div class="char-picks" id="charPicks"><button class="selected" data-char="vendor"><b>🍳 พ่อค้ากระทะ</b>สมดุล</button><button data-char="somtam"><b>🌶️ แม่ค้าส้มตำ</b>เดินไว</button><button data-char="boxer"><b>🥊 นักมวยตลาด</b>โจมตีแรง</button><button data-char="allnew"><b>🧊 เอ็ม ออลนิว</b>พ่นก้อนน้ำแข็ง</button></div><p id="charDesc">พ่อค้ากระทะ: สายสมดุล</p><button id="startbtn">เริ่มลุยตลาด!</button></div></div>
 <div class="overlay hidden" id="upgrade"><div class="card"><h2>✨ เลือกของเด็ดติดตัว!</h2><p>เลเวลอัปแล้ว เลือกอัปเกรด 1 อย่าง</p><div class="choices" id="choices"></div></div></div>
@@ -21,6 +21,8 @@
 <script defer src="./js/core.js"></script>
 <script defer src="./js/world-render.js"></script>
 <script defer src="./js/entities.js"></script>
+<script defer src="./js/boss.js"></script>
+<script defer src="./js/stage.js"></script>
 <script defer src="./js/companions.js"></script>
 <script defer src="./js/combat.js"></script>
 <script defer src="./js/lifecycle.js"></script>
