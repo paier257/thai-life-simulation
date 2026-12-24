@@ -35,7 +35,7 @@ function defeatBoss(){
 }
 function updateBoss(dt){
  const b=state.boss;if(!b)return;
- b.flash=Math.max(0,b.flash-dt);b.attackCooldown-=dt;
+ b.flash=Math.max(0,b.flash-dt);if(state.bossWarning>0)return;b.attackCooldown-=dt;
  const dx=player.x-b.x,dy=player.y-b.y,d=Math.hypot(dx,dy)||1;
  if(b.windup>0){
   b.windup-=dt;
