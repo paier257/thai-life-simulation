@@ -13,7 +13,7 @@ function fuseWeapon(){
 function unleashUltimate(){
  if(!state.running||state.paused||state.transforming)return;
  if(state.ultimateCooldown>0){notify('ท่าไม้ตายกำลังชาร์จ '+Math.ceil(state.ultimateCooldown)+' วินาที');return}
- state.ultimateCooldown=35;const radius=32;let defeated=0;
+ state.ultimateCooldown=35;const radius=32;let defeated=0;if(state.boss&&Math.hypot(state.boss.x-player.x,state.boss.y-player.y)<=radius){damageBoss(24+state.stage*4,state.boss.x,state.boss.y);}
  for(let i=state.enemies.length-1;i>=0;i--){const e=state.enemies[i];if(Math.hypot(e.x-player.x,e.y-player.y)<=radius){addOrb(e.x,e.y);dropMinion(e.x,e.y);state.enemies.splice(i,1);state.kills++;defeated++}}
  state.effects.push({x:player.x,y:player.y,life:1.6,max:1.6,kind:'ultimate'});screenShake=1.1;addText(player.x,player.y-4,'ท่าไม้ตาย!!');notify('💥 กวาดล้างศัตรู '+defeated+' ตัว!');updateHud();
 }
