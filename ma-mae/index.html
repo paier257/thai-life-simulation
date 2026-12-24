@@ -37,13 +37,37 @@ function box(w,h,d,color,x,y,z){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h
 function cylinder(rt,rb,h,color,x,y,z){const m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,16),new THREE.MeshStandardMaterial({color,roughness:.7}));m.position.set(x,y,z);m.castShadow=true;scene.add(m);return m}
 for(let i=0;i<12;i++){const a=i/12*Math.PI*2;const x=Math.cos(a)*19,z=Math.sin(a)*19;box(2.8,2.4,2.5,i%2?0x9e4734:0x315b4c,x,1.2,z);box(3,.18,2.7,0xe7a64c,x,2.48,z);const lamp=cylinder(.09,.09,2,0xffcc66,x,3.5,z);lamp.material.emissive=new THREE.Color(0x995522);lamp.material.emissiveIntensity=1.4}
 for(let i=0;i<20;i++){const x=(Math.random()-.5)*32,z=(Math.random()-.5)*32;if(Math.abs(x)<5&&Math.abs(z)<5)continue;cylinder(.25,.4,.12,0xd69c58,x,.08,z)}
+// ฮีโร่: พ่อค้าตลาดนัดถือกระทะ — ออกแบบให้มีทรงและสีที่จำง่าย
 const player=new THREE.Group();scene.add(player);
-const body=cylinder(.42,.48,.9,0x268c75,0,.85,0);body.parent.remove(body);player.add(body);body.position.y=.85;
-const head=new THREE.Mesh(new THREE.SphereGeometry(.34,20,16),new THREE.MeshStandardMaterial({color:0xffc28e}));head.position.y=1.55;head.castShadow=true;player.add(head);
-const hair=new THREE.Mesh(new THREE.SphereGeometry(.35,16,12,0,Math.PI*2,0,Math.PI/2),new THREE.MeshStandardMaterial({color:0x29201a}));hair.position.y=1.7;player.add(hair);
-const pan=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,.09,24),new THREE.MeshStandardMaterial({color:0xc5cbd0,metalness:.75,roughness:.3}));pan.position.set(.55,1.05,0);pan.rotation.z=-.25;player.add(pan);
-const handle=box(.12,.12,.75,0x80502d,.55,1.03,.48);handle.parent.remove(handle);player.add(handle);handle.position.set(.55,1.03,.48);
-const shadow=new THREE.Mesh(new THREE.CircleGeometry(.58,24),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.25}));shadow.rotation.x=-Math.PI/2;shadow.position.y=.025;player.add(shadow);
+const hero=new THREE.Group();player.add(hero);
+const mat=(color,roughness=.75,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
+function sphere(parent,r,color,x,y,z,sx=1,sy=1,sz=1){const m=new THREE.Mesh(new THREE.SphereGeometry(r,20,16),mat(color));m.position.set(x,y,z);m.scale.set(sx,sy,sz);m.castShadow=true;parent.add(m);return m}
+function limb(parent,a,b,r1,r2,color){const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b),d=B.clone().sub(A);const m=new THREE.Mesh(new THREE.CylinderGeometry(r2,r1,d.length(),12),mat(color));m.position.copy(A.add(B).multiplyScalar(.5));m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());m.castShadow=true;parent.add(m);sphere(parent,r1,color,a[0],a[1],a[2]);sphere(parent,r2,color,b[0],b[1],b[2]);return m}
+const shirt=mat(0x087f78),apron=mat(0xf0b83e),skin=mat(0xffbd86),dark=mat(0x28201c),pants=mat(0x26364d),shoe=mat(0x17191d);
+sphere(hero,.43,0x087f78,0,.98,0,.95,1.2,.62); // ลำตัว
+const bib=new THREE.Mesh(new THREE.BoxGeometry(.53,.58,.08),apron);bib.position.set(0,1.03,.39);bib.castShadow=true;hero.add(bib);
+const pocket=new THREE.Mesh(new THREE.BoxGeometry(.22,.16,.035),mat(0x9e542c));pocket.position.set(0,.94,.445);hero.add(pocket);
+sphere(hero,.36,0xffc28e,0,1.83,.02,1,1.05,.95); // ใบหน้า
+// ผมและผ้าโพกหัวสีแดง
+sphere(hero,.37,0x29201a,0,2.02,-.015,1.04,.62,1);
+const band=new THREE.Mesh(new THREE.TorusGeometry(.34,.075,10,28),mat(0xd83b32));band.position.set(0,1.99,.015);band.rotation.x=Math.PI/2;hero.add(band);
+sphere(hero,.12,0xd83b32,.29,2.13,-.08,.8,.55,1.5); // ปมผ้า
+// ดวงตา คิ้ว และรอยยิ้ม หันไปด้านหน้า (+Z)
+for(const s of [-1,1]){sphere(hero,.055,0xffffff,s*.13,1.86,.335);sphere(hero,.027,0x211711,s*.13,1.86,.382);sphere(hero,.065,0x39251d,s*.13,1.98,.33,1.4,.35,.7)}
+const smile=new THREE.Mesh(new THREE.TorusGeometry(.085,.018,6,16,Math.PI),mat(0x8d3c35));smile.position.set(0,1.72,.35);smile.rotation.z=Math.PI;hero.add(smile);
+limb(hero,[-.34,1.25,0],[-.58,.88,.13],.14,.12,0x087f78);
+limb(hero,[.34,1.25,0],[.55,1.18,.25],.14,.12,0x087f78);
+limb(hero,[-.18,.62,0],[-.22,.18,.04],.16,.12,0x26364d);
+limb(hero,[.18,.62,0],[.24,.18,.04],.16,.12,0x26364d);
+sphere(hero,.16,0x17191d,-.22,.12,.12,1.2,.65,1.5);sphere(hero,.16,0x17191d,.24,.12,.12,1.2,.65,1.5);
+// กระทะเหล็กใบใหญ่พร้อมด้ามจับ อยู่ด้านขวาให้เห็นชัด
+const panGroup=new THREE.Group();panGroup.position.set(.68,1.25,.34);panGroup.rotation.x=.12;panGroup.rotation.z=-.18;hero.add(panGroup);
+const pan=new THREE.Mesh(new THREE.CylinderGeometry(.38,.31,.13,32),mat(0xbfc9d0,.24,.82));pan.castShadow=true;panGroup.add(pan);
+const panRim=new THREE.Mesh(new THREE.TorusGeometry(.36,.045,8,32),mat(0xf0f2f3,.2,.8));panRim.rotation.x=Math.PI/2;panRim.position.y=.07;panGroup.add(panRim);
+const handle=new THREE.Mesh(new THREE.CylinderGeometry(.045,.055,.62,10),mat(0x80502d));handle.rotation.x=Math.PI/2;handle.position.set(0,0,.36);panGroup.add(handle);
+// แสงวงแหวนใต้ตัวละครและเงา ช่วยแยกออกจากพื้น
+const halo=new THREE.Mesh(new THREE.TorusGeometry(.78,.045,8,48),new THREE.MeshBasicMaterial({color:0xffd166}));halo.rotation.x=Math.PI/2;halo.position.y=.055;player.add(halo);
+const shadow=new THREE.Mesh(new THREE.CircleGeometry(.72,32),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.3}));shadow.rotation.x=-Math.PI/2;shadow.position.y=.025;player.add(shadow);
 const state={running:false,hp:100,maxHp:100,xp:0,nextXp:5,level:1,kills:0,time:0,speed:7,damage:1,range:4.2,rate:1.0,attack:0,spawn:0,enemies:[],orbs:[],projectiles:[],invuln:0};
 const keys={};let last=0,toastTimer=0;
 function enemy(){const a=Math.random()*Math.PI*2,r=16+Math.random()*7;const g=new THREE.Group();const col=[0x7eaa64,0x8b6c9e,0xb06b4e][Math.floor(Math.random()*3)];const b=new THREE.Mesh(new THREE.SphereGeometry(.48,14,12),new THREE.MeshStandardMaterial({color:col}));b.position.y=.55;b.castShadow=true;g.add(b);const eyeMat=new THREE.MeshStandardMaterial({color:0x211711});for(let s of [-1,1]){const e=new THREE.Mesh(new THREE.SphereGeometry(.06,8,8),eyeMat);e.position.set(s*.16,.65,.4);g.add(e)}g.position.set(Math.cos(a)*r,0,Math.sin(a)*r);scene.add(g);state.enemies.push({mesh:g,hp:1+Math.floor(state.time/50),speed:1.4+Math.random()*.5,hit:0})}
@@ -56,7 +80,7 @@ function updateHud(){document.getElementById('hptext').textContent=Math.ceil(sta
 function reset(){for(const a of [...state.enemies,...state.orbs,...state.projectiles])scene.remove(a.mesh||a);Object.assign(state,{running:true,hp:100,maxHp:100,xp:0,nextXp:5,level:1,kills:0,time:0,speed:7,damage:1,range:4.2,rate:1,attack:0,spawn:0,invuln:0,enemies:[],orbs:[],projectiles:[]});player.position.set(0,0,0);document.getElementById('start').classList.add('hidden');document.getElementById('over').classList.add('hidden');document.getElementById('upgrade').classList.add('hidden');for(let i=0;i<5;i++)enemy();updateHud()}
 function endGame(){state.running=false;document.getElementById('result').textContent='คุณอยู่รอดได้ '+Math.floor(state.time)+' วินาที และจัดการศัตรูไป '+state.kills+' ตัว';document.getElementById('over').classList.remove('hidden')}
 function tick(dt){if(!state.running)return;state.time+=dt;state.spawn+=dt;state.attack-=dt;state.invuln-=dt;toastTimer-=dt;if(toastTimer<=0)document.getElementById('toast').classList.add('hidden');
-const v=new THREE.Vector3((keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0),0,(keys.KeyS||keys.ArrowDown?1:0)-(keys.KeyW||keys.ArrowUp?1:0));if(v.lengthSq())v.normalize();player.position.addScaledVector(v,state.speed*dt);player.position.x=THREE.MathUtils.clamp(player.position.x,-17,17);player.position.z=THREE.MathUtils.clamp(player.position.z,-17,17);if(v.lengthSq())player.rotation.y=Math.atan2(v.x,v.z);
+const v=new THREE.Vector3((keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0),0,(keys.KeyS||keys.ArrowDown?1:0)-(keys.KeyW||keys.ArrowUp?1:0));if(v.lengthSq())v.normalize();player.position.addScaledVector(v,state.speed*dt);hero.position.y=Math.sin(state.time*9)*.045;hero.rotation.z=v.lengthSq()?Math.sin(state.time*13)*.045:Math.sin(state.time*2)*.018;panGroup.rotation.z=-.18+Math.sin(state.time*10)*.08;halo.rotation.z+=dt*.8;player.position.x=THREE.MathUtils.clamp(player.position.x,-17,17);player.position.z=THREE.MathUtils.clamp(player.position.z,-17,17);if(v.lengthSq())player.rotation.y=Math.atan2(v.x,v.z);
 camera.position.x+=(player.position.x-camera.position.x)*dt*2;camera.position.z+=(player.position.z+22-camera.position.z)*dt*2;camera.lookAt(player.position.x,0,player.position.z);
 if(state.spawn>Math.max(.38,1.25-state.time*.008)){state.spawn=0;enemy()}
 if(state.attack<=0){state.attack=state.rate;attack()}
