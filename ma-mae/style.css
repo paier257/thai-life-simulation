@@ -34,3 +34,7 @@ button:hover{filter:none;background:#dfcfad;transform:translateY(-1px)}
 .cinema:before,.cinema:after{background:#f4f2ec}
 canvas{filter:saturate(.78) contrast(.97) brightness(1.035)}
 @media(max-width:650px){.game-controls{gap:5px;flex-wrap:wrap;justify-content:center;max-width:calc(100vw - 18px)}.game-controls button{font-size:11px;padding:8px 9px}.mobile button{background:#fffdf7;color:#655e57;border:1px solid #ded8ce;box-shadow:0 3px 10px #554b3b18}}
+
+/* Stage and boss HUD */
+.boss-hud{position:fixed;top:78px;left:50%;transform:translateX(-50%);width:min(360px,72vw);padding:9px 13px;border:1px solid #e4dfd5;border-radius:14px;background:#fffdf7ed;box-shadow:0 4px 18px #554b3b12;z-index:3;pointer-events:none}.boss-label{display:flex;justify-content:space-between;gap:10px;font-size:12px;margin-bottom:6px;color:#514d47}.boss-bar{height:10px;background:#e9e5dc;border-radius:20px;overflow:hidden}.boss-bar span{height:100%;display:block;width:100%;background:linear-gradient(90deg,#b85c65,#e49a82);transition:width .15s}.boss-hud.hidden{display:none}
+@media(max-width:650px){.boss-hud{top:115px;width:min(300px,76vw)}}
